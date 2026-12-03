@@ -51,7 +51,7 @@ jobs:
         echo "workspace-folder=$(pwd)" >> $GITHUB_OUTPUT
         git config --global user.name "Nico170420"
         git config --global user.email "b170420nc@gmail.com"
-        repo init --depth=1 -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp -b twrp-9.0
+        repo init --depth=1 -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp -b twrp-12.1
       id: pwd
 
     - name: Repo Sync
@@ -61,7 +61,7 @@ jobs:
 
     - name: Clone device tree
       run: |
-        git clone https://github.com/XiKoTaSu/twrp_device_OPPO_A37M -b main ./device/OPPO/A37
+        git clone https://github.com/XiKoTaSu/twrp_device_OPPO_A37M -b main ./device/OPPO/A37 && sed -i 's#vendor/omni/config/common.mk#vendor/twrp/config/common.mk#' device/OPPO/A37/omni_A37.mk
       working-directory: ${{ steps.pwd.outputs.workspace-folder }}
 
     - name: Check Build Tree
@@ -101,7 +101,7 @@ jobs:
         name: A37-${{ github.run_id }}
         tag_name: ${{ github.run_id }}
         body: |
-          Manifest: twrp-9.0
+          Manifest: twrp-12.1
           Device: A37
           Target: recovery.img
       env:
